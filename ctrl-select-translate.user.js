@@ -328,14 +328,50 @@
     title.id = `${PANEL_ID}__title`;
     title.style.cssText = "font-weight: 600; margin-bottom: 6px;";
 
+    const sourceRow = document.createElement("div");
+    sourceRow.style.cssText =
+      "display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px;";
+
+    const sourceSpeakBtn = document.createElement("button");
+    sourceSpeakBtn.type = "button";
+    sourceSpeakBtn.id = `${PANEL_ID}__speak_source`;
+    sourceSpeakBtn.textContent = "🔊";
+    sourceSpeakBtn.title = "朗读原文";
+    sourceSpeakBtn.style.cssText =
+      "cursor: pointer; border: none; border-radius: 6px; padding: 2px 6px; background: rgba(255,255,255,0.14); color: #fff; font-size: 12px; line-height: 1.2;";
+    sourceSpeakBtn.addEventListener("click", () => {
+      if (!currentSourceText) {
+        return;
+      }
+      speak(currentSourceText, currentSourceLang);
+    });
+
     const source = document.createElement("div");
     source.id = `${PANEL_ID}__source`;
     source.style.cssText =
-      "opacity: 0.8; font-size: 12px; margin-bottom: 8px; word-break: break-word;";
+      "opacity: 0.8; font-size: 12px; word-break: break-word; flex: 1;";
+
+    const resultRow = document.createElement("div");
+    resultRow.style.cssText =
+      "display: flex; align-items: flex-start; gap: 6px; margin-bottom: 10px;";
+
+    const resultSpeakBtn = document.createElement("button");
+    resultSpeakBtn.type = "button";
+    resultSpeakBtn.id = `${PANEL_ID}__speak_translated`;
+    resultSpeakBtn.textContent = "🔊";
+    resultSpeakBtn.title = "朗读译文";
+    resultSpeakBtn.style.cssText =
+      "cursor: pointer; border: none; border-radius: 6px; padding: 2px 6px; background: rgba(255,255,255,0.14); color: #fff; font-size: 12px; line-height: 1.2;";
+    resultSpeakBtn.addEventListener("click", () => {
+      if (!currentTranslatedText) {
+        return;
+      }
+      speak(currentTranslatedText, currentTargetLang);
+    });
 
     const result = document.createElement("div");
     result.id = `${PANEL_ID}__result`;
-    result.style.cssText = "word-break: break-word; margin-bottom: 10px;";
+    result.style.cssText = "word-break: break-word; flex: 1;";
 
     const status = document.createElement("div");
     status.id = `${PANEL_ID}__status`;
@@ -387,32 +423,6 @@
       "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #1d4ed8; color: #fff; font-size: 12px;";
     viewBookBtn.addEventListener("click", showBookPanel);
 
-    const speakSourceBtn = document.createElement("button");
-    speakSourceBtn.type = "button";
-    speakSourceBtn.id = `${PANEL_ID}__speak_source`;
-    speakSourceBtn.textContent = "🔊 读原文";
-    speakSourceBtn.style.cssText =
-      "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #7c3aed; color: #fff; font-size: 12px;";
-    speakSourceBtn.addEventListener("click", () => {
-      if (!currentSourceText) {
-        return;
-      }
-      speak(currentSourceText, currentSourceLang);
-    });
-
-    const speakTranslatedBtn = document.createElement("button");
-    speakTranslatedBtn.type = "button";
-    speakTranslatedBtn.id = `${PANEL_ID}__speak_translated`;
-    speakTranslatedBtn.textContent = "🔊 读译文";
-    speakTranslatedBtn.style.cssText =
-      "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #e11d48; color: #fff; font-size: 12px;";
-    speakTranslatedBtn.addEventListener("click", () => {
-      if (!currentTranslatedText) {
-        return;
-      }
-      speak(currentTranslatedText, currentTargetLang);
-    });
-
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.textContent = "✕";
@@ -423,13 +433,15 @@
 
     actions.appendChild(addWordBtn);
     actions.appendChild(viewBookBtn);
-    actions.appendChild(speakSourceBtn);
-    actions.appendChild(speakTranslatedBtn);
     actions.appendChild(closeBtn);
 
     panel.appendChild(title);
-    panel.appendChild(source);
-    panel.appendChild(result);
+    sourceRow.appendChild(sourceSpeakBtn);
+    sourceRow.appendChild(source);
+    resultRow.appendChild(resultSpeakBtn);
+    resultRow.appendChild(result);
+    panel.appendChild(sourceRow);
+    panel.appendChild(resultRow);
     panel.appendChild(status);
     panel.appendChild(actions);
     document.documentElement.appendChild(panel);
