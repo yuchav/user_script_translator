@@ -22,6 +22,7 @@
   let lastSelectedText = "";
   let currentSourceText = "";
   let currentTranslatedText = "";
+  let currentSourceLang = "zh-CN";
   let currentTargetLang = "en";
 
   function getVocabBook() {
@@ -386,13 +387,26 @@
       "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #1d4ed8; color: #fff; font-size: 12px;";
     viewBookBtn.addEventListener("click", showBookPanel);
 
-    const speakBtn = document.createElement("button");
-    speakBtn.type = "button";
-    speakBtn.id = `${PANEL_ID}__speak`;
-    speakBtn.textContent = "🔊 发音";
-    speakBtn.style.cssText =
+    const speakSourceBtn = document.createElement("button");
+    speakSourceBtn.type = "button";
+    speakSourceBtn.id = `${PANEL_ID}__speak_source`;
+    speakSourceBtn.textContent = "🔊 读原文";
+    speakSourceBtn.style.cssText =
+      "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #7c3aed; color: #fff; font-size: 12px;";
+    speakSourceBtn.addEventListener("click", () => {
+      if (!currentSourceText) {
+        return;
+      }
+      speak(currentSourceText, currentSourceLang);
+    });
+
+    const speakTranslatedBtn = document.createElement("button");
+    speakTranslatedBtn.type = "button";
+    speakTranslatedBtn.id = `${PANEL_ID}__speak_translated`;
+    speakTranslatedBtn.textContent = "🔊 读译文";
+    speakTranslatedBtn.style.cssText =
       "cursor: pointer; border: none; border-radius: 6px; padding: 6px 10px; background: #e11d48; color: #fff; font-size: 12px;";
-    speakBtn.addEventListener("click", () => {
+    speakTranslatedBtn.addEventListener("click", () => {
       if (!currentTranslatedText) {
         return;
       }
@@ -409,7 +423,8 @@
 
     actions.appendChild(addWordBtn);
     actions.appendChild(viewBookBtn);
-    actions.appendChild(speakBtn);
+    actions.appendChild(speakSourceBtn);
+    actions.appendChild(speakTranslatedBtn);
     actions.appendChild(closeBtn);
 
     panel.appendChild(title);
@@ -469,6 +484,7 @@
     currentSourceText = trimmedText;
     currentTranslatedText = "";
     const targetLang = decideTargetLang(trimmedText);
+    currentSourceLang = targetLang.startsWith("zh") ? "en-US" : "zh-CN";
     currentTargetLang = targetLang;
 
     const langLabel = targetLang.startsWith("zh") ? "中文" : "English";
