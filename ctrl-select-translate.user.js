@@ -128,15 +128,54 @@
       item.style.cssText =
         "padding: 8px; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; margin-bottom: 8px; background: rgba(255,255,255,0.04);";
 
+      const sourceRow = document.createElement("div");
+      sourceRow.style.cssText =
+        "display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px;";
+
+      const sourceSpeakBtn = document.createElement("button");
+      sourceSpeakBtn.type = "button";
+      sourceSpeakBtn.textContent = "🔊";
+      sourceSpeakBtn.title = "朗读原文";
+      sourceSpeakBtn.style.cssText =
+        "cursor: pointer; border: none; border-radius: 6px; padding: 1px 6px; background: rgba(255,255,255,0.14); color: #fff; font-size: 12px; line-height: 1.2;";
+      sourceSpeakBtn.addEventListener("click", () => {
+        const sourceText = entry.sourceText ?? "";
+        if (!sourceText) {
+          return;
+        }
+        const sourceLang = String(entry.targetLang ?? "").startsWith("zh")
+          ? "en-US"
+          : "zh-CN";
+        speak(sourceText, sourceLang);
+      });
+
       const source = document.createElement("div");
       source.textContent = `原文：${entry.sourceText ?? ""}`;
       source.style.cssText =
-        "font-size: 12px; opacity: 0.85; margin-bottom: 4px; word-break: break-word;";
+        "font-size: 12px; opacity: 0.85; word-break: break-word; flex: 1;";
+
+      const translatedRow = document.createElement("div");
+      translatedRow.style.cssText =
+        "display: flex; align-items: flex-start; gap: 6px; margin-bottom: 6px;";
+
+      const translatedSpeakBtn = document.createElement("button");
+      translatedSpeakBtn.type = "button";
+      translatedSpeakBtn.textContent = "🔊";
+      translatedSpeakBtn.title = "朗读译文";
+      translatedSpeakBtn.style.cssText =
+        "cursor: pointer; border: none; border-radius: 6px; padding: 1px 6px; background: rgba(255,255,255,0.14); color: #fff; font-size: 12px; line-height: 1.2;";
+      translatedSpeakBtn.addEventListener("click", () => {
+        const translatedText = entry.translatedText ?? "";
+        if (!translatedText) {
+          return;
+        }
+        speak(translatedText, entry.targetLang ?? "en");
+      });
 
       const translated = document.createElement("div");
       translated.textContent = `译文：${entry.translatedText ?? ""}`;
       translated.style.cssText =
-        "font-size: 13px; margin-bottom: 6px; word-break: break-word;";
+        "font-size: 13px; word-break: break-word; flex: 1;";
 
       const footer = document.createElement("div");
       footer.style.cssText =
@@ -159,8 +198,12 @@
       footer.appendChild(dateText);
       footer.appendChild(deleteBtn);
 
-      item.appendChild(source);
-      item.appendChild(translated);
+      sourceRow.appendChild(sourceSpeakBtn);
+      sourceRow.appendChild(source);
+      translatedRow.appendChild(translatedSpeakBtn);
+      translatedRow.appendChild(translated);
+      item.appendChild(sourceRow);
+      item.appendChild(translatedRow);
       item.appendChild(footer);
       listEl.appendChild(item);
     });
